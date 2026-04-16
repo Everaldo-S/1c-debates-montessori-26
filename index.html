@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debates 2ª Série - Montessori</title>
+    <style>
+        :root {
+            --bg-color: #0f1115;
+            --card-bg: #1a1d24;
+            --primary-color: #3b82f6;
+            --accent-color: #fbbf24;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --success: #10b981;
+            --border: #374151;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* HEADER & LOGO */
+        header {
+            background: linear-gradient(180deg, rgba(30, 58, 138, 0.6) 0%, var(--bg-color) 100%);
+            padding: 4rem 1rem 2rem;
+            text-align: center;
+        }
+
+        .school-logo {
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 1.5rem;
+            filter: brightness(0) invert(1);
+            transition: transform 0.3s ease;
+        }
+        
+        .school-logo:hover {
+            transform: scale(1.05);
+        }
+
+        h1 { 
+            margin: 0; 
+            font-size: 3rem; 
+            font-weight: 800; 
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+
+        .header-date {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* REGRAS */
+        .regras {
+            background: rgba(255, 255, 255, 0.03);
+            max-width: 850px;
+            margin: 2rem auto 0;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+
+        .regras h3 { margin-top: 0; color: var(--accent-color); font-size: 1.4rem; }
+        .regras ul { list-style-type: none; padding: 0; margin: 0; }
+        .regras li { margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 12px; }
+        .regras strong { color: #fff; }
+        .icon { font-size: 1.2rem; min-width: 24px; }
+
+        /* CONTAINER DE CARDS */
+        .container {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            gap: 3rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            display: flex;
+            flex-direction: row;
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            border-color: var(--primary-color);
+        }
+
+        /* LADO ESQUERDO DO CARD */
+        .card-header {
+            background: #1f2937;
+            padding: 2.5rem;
+            flex: 0 0 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+            border-right: 1px solid var(--border);
+        }
+
+        .card-header.concluido { 
+            background: rgba(16, 185, 129, 0.05); 
+            border-right: 2px solid var(--success);
+        }
+
+        .card-header h2 { margin: 0; font-size: 1.6rem; line-height: 1.3; }
+
+        /* LADO DIREITO DO CARD */
+        .card-body {
+            padding: 2.5rem;
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1.8fr 1fr;
+            gap: 2.5rem;
+        }
+
+        /* NOVA ESTILIZAÇÃO DO CONTEXTO/DESCRIÇÃO */
+        .case-summary { 
+            font-size: 1.05rem; 
+            color: #e5e7eb; 
+            background: rgba(255, 255, 255, 0.04);
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .case-summary strong {
+            display: block;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .grupos {
+            background-color: rgba(59, 130, 246, 0.08);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-color);
+            margin: 1.5rem 0;
+        }
+
+        .grupos p { margin: 0.5rem 0; font-weight: 600; font-size: 1rem; }
+
+        /* INTERATIVIDADE: PROBLEMÁTICAS */
+        .problematica-btn {
+            background: none;
+            color: var(--accent-color);
+            cursor: pointer;
+            padding: 1.2rem 0;
+            width: 100%;
+            text-align: left;
+            border: none;
+            border-top: 1px solid var(--border);
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .problematica-btn:hover { color: #fcd34d; }
+        
+        .problematica-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+        }
+
+        .problematica-content ul { 
+            color: var(--text-muted); 
+            padding: 1.5rem;
+            margin: 0;
+        }
+
+        /* RESULTADOS */
+        .resultado-debate {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid var(--success);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .resultado-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            cursor: zoom-in;
+            transition: opacity 0.3s;
+        }
+
+        .resultado-img:hover {
+            opacity: 0.7;
+        }
+
+        .resultado-texto { color: var(--success); font-weight: 800; font-size: 1.2rem; margin: 0; }
+        
+        .badge-concluido { 
+            background: var(--success); 
+            color: #000; 
+            padding: 6px 16px; 
+            border-radius: 30px; 
+            font-size: 0.85rem; 
+            font-weight: 800; 
+            margin-top: 15px; 
+            display: inline-block;
+            text-transform: uppercase;
+        }
+
+        /* MODAL DE IMAGEM */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 9999; 
+            padding-top: 60px; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.9); 
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 800px;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            animation-name: zoom;
+            animation-duration: 0.4s;
+        }
+
+        @keyframes zoom {
+            from {transform:scale(0.8); opacity: 0;} 
+            to {transform:scale(1); opacity: 1;}
+        }
+
+        .fechar-modal {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .fechar-modal:hover,
+        .fechar-modal:focus {
+            color: var(--accent-color);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* ACESSO RÁPIDO */
+        .acesso-rapido {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-code { 
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            max-width: 160px;
+            width: 100%;
+            height: auto;
+        }
+
+        .link-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            width: 100%;
+            display: block;
+            box-sizing: border-box;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .link-btn:hover { background-color: #2563eb; transform: scale(1.02); }
+
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+
+        /* RESPONSIVIDADE PARA TABLETS */
+        @media (max-width: 992px) {
+            .card { flex-direction: column; }
+            .card-header { border-right: none; border-bottom: 1px solid var(--border); flex: auto; width: 100%; box-sizing: border-box; }
+            .card-body { grid-template-columns: 1fr; }
+        }
+
+        /* RESPONSIVIDADE APRIMORADA PARA CELULARES */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; letter-spacing: -1px; }
+            header { padding: 3rem 1rem 1.5rem; }
+            
+            .container { padding: 0 1rem; margin: 2rem auto; gap: 2rem; }
+            
+            .card-header { padding: 1.5rem; }
+            .card-header h2 { font-size: 1.4rem; }
+            
+            .card-body { padding: 1.5rem; gap: 1.5rem; }
+            
+            .regras { padding: 1.5rem; margin-top: 1.5rem; }
+            .regras h3 { font-size: 1.2rem; }
+            
+            .case-summary { padding: 1.2rem; font-size: 1rem; }
+            
+            .acesso-rapido { padding: 1.5rem; }
+            .link-btn { padding: 0.8rem; font-size: 0.95rem; }
+
+            .modal-content { width: 95%; }
+            .fechar-modal { top: 10px; right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="logocmm.png" alt="Logo Colégio Maria Montessori" class="school-logo">
+        <h1>1º Ciclo de Debates 2ª Série 2026</h1>
+        <p class="header-date">1 TRIMESTRE (FEV-ABR) • Atualidades e Sociedade</p>
+        
+        <div class="regras">
+            <h3>⏱️ Dinâmica do Debate</h3>
+            <ul>
+                <li><span class="icon">🎬</span> <span><strong>Abertura (3 min):</strong> Cada grupo apresenta sua tese inicial.</span></li>
+                <li><span class="icon">⚔️</span> <span><strong>Confronto (6 min):</strong> Perguntas e respostas diretas entre os lados.</span></li>
+                <li><span class="icon">⚖️</span> <span><strong>Encerramento (2 min):</strong> Fechamento e síntese dos argumentos.</span></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="card-header concluido">
+                <h2>Caso 01: Comediante e a Tragédia</h2>
+                <span class="badge-concluido">✓ Finalizado</span>
+            </div>
+            <div class="card-body">
+                <div class="case-details">
+                    <div class="resultado-debate">
+                        <p style="color: var(--success); font-weight: bold; margin-bottom: 5px;">🏆 Resultado do Júri</p>
+                        <img src="caso01resultado.png" alt="Resultado Caso 01" class="resultado-img" title="Clique para ampliar">
+                        <p class="resultado-texto">Vitória: Cidadãos / Grupo 01 (68,3%)</p>
+                    </div>
+                    
+                    <div class="case-summary">
+                        <strong>Contexto do Caso</strong>
+                        Um comediante famoso lança um especial de stand-up que faz piadas pesadas com uma tragédia recente do país. Um grupo de cidadãos entra na justiça pedindo a censura do show, alegando violência psicológica. A plataforma de streaming deve retirar o conteúdo do ar?
+                    </div>
+
+                    <div class="grupos">
+                        <p>🎭 Lado comediante: Grupo 02</p>
+                        <p>✊ Lado cidadãos: Grupo 01</p>
+                    </div>
+                    <button class="problematica-btn">Problemáticas <span>▼</span></button>
+                    <div class="problematica-content">
+                        <ul>
+                            <li>Onde termina a liberdade de expressão?</li>
+                            <li>A moralidade deve ser regulada pelo Estado?</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="acesso-rapido">
+                    <h4 style="margin:0 0 10px 0;">Votação Encerrada</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Obrigado júri pela participação!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header concluido">
+                <h2>Caso 02: O Financiamento Público da Provocação</h2>
+                <span class="badge-concluido">✓ Finalizado</span>
+            </div>
+            <div class="card-body">
+                <div class="case-details">
+                    <div class="resultado-debate">
+                        <p style="color: var(--success); font-weight: bold; margin-bottom: 5px;">🏆 Resultado do Júri</p>
+                        <img src="caso02resultado.png" alt="Resultado Caso 02" class="resultado-img" title="Clique para ampliar">
+                        <p class="resultado-texto">Vitória: Líderes Religiosos / Grupo 04 (54,3%)</p>
+                    </div>
+
+                    <div class="case-summary">
+                        <strong>Contexto do Caso</strong>
+                        Uma exposição de arte contemporânea, financiada inteiramente com recursos de um edital público de cultura, exibe uma instalação que utiliza símbolos religiosos tradicionais de maneira altamente satírica e, para muitos, desrespeitosa. Líderes religiosos e uma parte da comunidade organizam protestos exigindo não apenas o fechamento imediato da exposição, mas a devolução do dinheiro público, alegando "vilipêndio ao sentimento religioso".
+                    </div>
+
+                    <div class="grupos">
+                        <p>🎨 Lado exposição: Grupo 03</p>
+                        <p>⛪ Lado líderes religiosos: Grupo 04</p>
+                    </div>
+                    <button class="problematica-btn">Problemáticas <span>▼</span></button>
+                    <div class="problematica-content">
+                        <ul>
+                            <li>O Estado laico deve financiar sátiras religiosas?</li>
+                            <li>Censura financeira ou gestão responsável?</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="acesso-rapido">
+                    <h4 style="margin:0 0 10px 0;">Votação Encerrada</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Formulário desativado.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>Caso 03: A Música Urbana e o Limite do Algoritmo</h2>
+            </div>
+            <div class="card-body">
+                <div class="case-details">
+                    
+                    <div class="case-summary">
+                        <strong>Contexto do Caso</strong>
+                        Um artista de música urbana (rap ou funk) de uma comunidade periférica lança uma música que viraliza nas plataformas de streaming. A letra contém linguagem extremamente agressiva e descreve atos de violência contra forças de segurança e instituições do Estado. O artista se defende dizendo que a música não é um manual de instruções, mas sim um "retrato cru da realidade e da opressão que seu povo vive". Organizações civis entram com uma ação para que as plataformas de áudio apaguem a música, alegando apologia ao crime.
+                    </div>
+
+                    <div class="grupos">
+                        <p>🎤 Lado artista: Grupo 05</p>
+                        <p>🛡️ Lado organizações civis: Grupo 06</p>
+                    </div>
+                    <button class="problematica-btn">Problemáticas <span>▼</span></button>
+                    <div class="problematica-content">
+                        <ul>
+                            <li>Cantar a realidade é fazer apologia?</li>
+                            <li>As plataformas devem esconder conteúdos violentos?</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="acesso-rapido">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=http://c-dg.link/2serie-caso03" alt="QR Code" class="qr-code">
+                    <a href="http://c-dg.link/2serie-caso03" target="_blank" class="link-btn">Votar Agora</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header concluido">
+                <h2>Caso 04: O Dilema do Passado (A "Limpeza" da Literatura)</h2>
+                <span class="badge-concluido">✓ Finalizado</span>
+            </div>
+            <div class="card-body">
+                <div class="case-details">
+                    <div class="resultado-debate">
+                        <p style="color: var(--success); font-weight: bold; margin-bottom: 5px;">🏆 Resultado do Júri</p>
+                        <img src="caso04resultado.png" alt="Resultado Caso 04" class="resultado-img" title="Clique para ampliar">
+                        <p class="resultado-texto">Vitória: Escola / Grupo 07 (67,9%)</p>
+                    </div>
+
+                    <div class="case-summary">
+                        <strong>Contexto do Caso</strong>
+                        Uma escola pública adota um livro clássico da literatura nacional (como algumas obras de Monteiro Lobato, por exemplo) que é fundamental para entender a história do país. No entanto, o livro contém expressões e estereótipos que hoje são considerados abertamente racistas. Um grupo de pais e ativistas exige que o livro seja banido da biblioteca da escola ou que sofra uma "adaptação", reescrevendo os trechos ofensivos para não traumatizar os alunos. A direção da escola precisa tomar uma decisão.
+                    </div>
+
+                    <div class="grupos">
+                        <p>🏫 Lado escola: Grupo 07</p>
+                        <p>👨‍👩‍👧 Lado grupo de pais: Grupo 08</p>
+                    </div>
+                    <button class="problematica-btn">Problemáticas <span>▼</span></button>
+                    <div class="problematica-content">
+                        <ul>
+                            <li>Reescrever o passado é falsificação histórica?</li>
+                            <li>O papel da escola é blindar ou educar criticamente?</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="acesso-rapido">
+                    <h4 style="margin:0 0 10px 0;">Votação Encerrada</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Debate concluído com sucesso.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="modalImagem" class="modal">
+        <span class="fechar-modal">&times;</span>
+        <img class="modal-content" id="imgExpandida">
+    </div>
+
+    <footer>
+        <p>NTE - Colégio Maria Montessori | Professor Everaldo & Professor Thalles Barros</p>
+    </footer>
+
+    <script>
+        // Lógica de Acordeão
+        document.querySelectorAll(".problematica-btn").forEach(button => {
+            button.addEventListener("click", function() {
+                const content = this.nextElementSibling;
+                const span = this.querySelector('span');
+                if (content.style.maxHeight && content.style.maxHeight !== "0px") {
+                    content.style.maxHeight = "0px";
+                    span.innerText = "▼";
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    span.innerText = "▲";
+                }
+            });
+        });
+
+        // Lógica do Modal de Imagens
+        const modal = document.getElementById("modalImagem");
+        const imgModal = document.getElementById("imgExpandida");
+        const imagens = document.querySelectorAll(".resultado-img");
+        const btnFechar = document.querySelector(".fechar-modal");
+
+        // Ao clicar em uma imagem de resultado, abre o modal
+        imagens.forEach(img => {
+            img.addEventListener("click", function() {
+                modal.style.display = "block";
+                imgModal.src = this.src; // Puxa a mesma imagem que foi clicada
+            });
+        });
+
+        // Fechar ao clicar no (x)
+        btnFechar.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // Fechar ao clicar fora da imagem (no fundo escuro)
+        modal.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
